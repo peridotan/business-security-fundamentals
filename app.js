@@ -41,7 +41,7 @@
   }
   function pageFromHash() {
     const id = location.hash.slice(1);
-    return /^theme-[1-6]$/.test(id) ? id : 'home';
+    return (id === 'summary' || /^theme-[1-6]$/.test(id)) ? id : 'home';
   }
   function route(focus = true) {
     const id = pageFromHash();
@@ -52,8 +52,12 @@
       if (el.getAttribute('href') === '#' + id) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
+    document.querySelectorAll('[data-summary-link]').forEach(el => {
+      if (id === 'summary') el.setAttribute('aria-current','page');
+      else el.removeAttribute('aria-current');
+    });
     document.querySelectorAll('.mobile-menu').forEach(el => {el.open=false;});
-    document.querySelectorAll('[data-mobile-current]').forEach(el => {el.textContent=home?'':'（テーマ '+id.slice(-1)+' / 6）';});
+    document.querySelectorAll('[data-mobile-current]').forEach(el => {el.textContent=home?'':id==='summary'?'（まとめ）':'（テーマ '+id.slice(-1)+' / 6）';});
     const page = document.getElementById(id);
     const heading = page.querySelector('h1');
     document.title = home ? 'Business & Security Fundamentals | Security Learning Suite' : heading.textContent + ' | BSF';
@@ -82,9 +86,9 @@
       try {saved=read();available=true;renderProgress();} catch {available=false;renderProgress();}
     }
   });
-  // In-page links to the current theme/contents should still close the compact menu.
+  // In-page links to the current theme/contents/summary should still close the compact menu.
   document.querySelectorAll('a[href^="#"]').forEach(el=>el.addEventListener('click', () => {
-    if(el.getAttribute('href') === location.hash && (el.getAttribute('href') === '#home' || /^#theme-[1-6]$/.test(location.hash))) route();
+    if(el.getAttribute('href') === location.hash && (el.getAttribute('href') === '#home' || el.getAttribute('href') === '#summary' || /^#theme-[1-6]$/.test(location.hash))) route();
   }));
   renderProgress();route(false);
   if (!available) announce('学習進捗はこの閲覧中のみ記録されます。');
