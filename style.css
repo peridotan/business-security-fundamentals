@@ -154,3 +154,60 @@ thead tr:last-child th{border-bottom:1px solid var(--line)}
 }
 @media(max-width:360px){.lesson{padding:19px 14px}.intro{padding:20px 15px}.card-end{flex-shrink:1}.theme-card{gap:9px}.lesson-actions{flex-wrap:wrap}.lesson-actions a{flex:1 1 120px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* v1.0.1-rc1: quicker entry, learner-facing goals, responsive purpose flow. */
+.lesson-goal{background:var(--soft);border-radius:8px;padding:10px 14px;margin:14px 0 0;font-size:.98rem;line-height:1.6;color:var(--accent-d)}
+.lesson-goal strong{margin-right:.65em}
+.term-explanation{display:block;font-size:.9em;font-weight:400;color:var(--muted);line-height:1.5}
+.purpose-flow{list-style:none;counter-reset:purpose;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0;margin:14px 0 20px}
+.purpose-flow li{counter-increment:purpose;border:1px solid #c5dbd1;border-radius:8px;position:relative;margin:0;min-width:0;padding:10px 12px 12px;line-height:1.6}
+.purpose-flow li::before{content:counter(purpose,decimal-leading-zero);display:inline-block;color:var(--accent);font-size:.78rem;font-weight:700;margin-right:7px}
+.purpose-flow li strong{font-size:.95rem}
+.purpose-flow li span{display:block;margin-top:5px;font-size:.95rem}
+.purpose-flow li:nth-child(5){background:#e9f2ee;border-color:#a9c7bb}
+.purpose-flow li:last-child{background:#f9f7f0;border-color:#e8dfcc}
+@media(min-width:961px){
+ .header-inner{padding-top:12px;padding-bottom:12px}
+ .shell.is-home{max-width:1216px;padding-top:22px;padding-bottom:20px}
+ .intro{padding:26px 30px;gap:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ .intro h1{font-size:clamp(2rem,2.4vw,2.5rem);margin-bottom:12px;line-height:1.25}
+ .intro p:not(.course-name){margin-bottom:9px}
+ .intro-action{margin-top:15px}
+ .intro-aside{padding-left:25px}
+ .intro-aside h2{margin-bottom:8px}
+ .intro-aside ul{margin-bottom:10px}
+ .intro-aside li{margin-bottom:5px}
+ .intro-aside .intro-point{padding:11px}
+ .home-progress{margin:12px 0 10px}
+ .topic-heading{margin:8px 0 9px}
+ .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .theme-card{min-height:108px;padding:13px 15px;gap:11px}
+ .card-number{width:34px;height:34px;flex-basis:34px;font-size:.95rem}
+ .card-copy h3{font-size:.99rem}
+ .home-note{margin-top:12px}
+ .lesson-header{padding-bottom:18px;margin-bottom:22px}
+}
+@media(max-width:960px){.purpose-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .intro h1{font-size:clamp(1.55rem,6vw,2rem);line-height:1.35}
+ .lesson-goal{font-size:.94rem;padding:10px}
+ .purpose-flow{grid-template-columns:1fr}
+}
+
+/* Static reading aids: no new interaction or fixed-height lesson. */
+.risk-example{margin:16px 0 20px}
+.risk-example figcaption{font-size:.94rem;font-weight:650;margin-bottom:10px}
+.risk-example .risk-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;list-style:none;padding:0;margin:0}
+.risk-flow li{position:relative;min-width:0;background:#f5f9f6;border:1px solid #c5dbd1;border-radius:8px;padding:12px;margin:0;font-size:.95rem;line-height:1.65}
+.risk-flow li p{margin:0 0 10px}
+.risk-flow li p:last-child{margin:0}
+.risk-flow li:not(:last-child)::after{content:"→";position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);font-weight:700;color:var(--accent)}
+.learning-paths{margin:12px 0 18px}
+.learning-paths>div{padding:14px 0;border-bottom:1px solid var(--line)}
+.learning-paths>div:first-child{border-top:1px solid var(--line)}
+.learning-paths dt{font-weight:750;color:var(--accent-d);margin-bottom:5px}
+.learning-paths dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:720px){
+ .risk-example .risk-flow{grid-template-columns:1fr;gap:25px}
+ .risk-flow li:not(:last-child)::after{content:"↓";left:50%;top:calc(100% + 2px);transform:translateX(-50%)}
+}
